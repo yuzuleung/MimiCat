@@ -8,9 +8,11 @@
 
 **[下载 MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)**　·　[版本记录与文件校验](https://github.com/yuzuleung/MimiCat/releases)　·　[反馈问题](https://github.com/yuzuleung/MimiCat/issues)
 
-macOS 12 及以上　·　Apple 芯片和 Intel　·　中文 / 日本語 / English
+[v2.1.1](https://github.com/yuzuleung/MimiCat/releases/tag/v2.1.1)　·　macOS 12 及以上　·　Apple 芯片和 Intel　·　中文 / 日本語 / English
 
 </div>
+
+**2.1.1 更新**　小猫的外观和互动方式保持不变。安装包比 2.1 小约 4.5%，小猫打字时也省去了反复测量键盘文字的步骤。从 2.1 更新时，先退出 MimiCat，再替换「应用程序」里的旧版。如果键盘没有反应，请看下方的「常见问题」。
 
 ## 领一只回桌面
 
