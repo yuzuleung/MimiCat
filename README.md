@@ -57,8 +57,8 @@ MimiCat works offline and does not save your keystroke history. Key names appear
 打开备忘录，按一下 **Q**。小猫会低头看向 Q，伸爪敲下去，键帽也会弹起来。
 
 <div align="center">
-  <img src="./marks.gif" width="43%" alt="输入问号、感叹号和省略号时，小猫露出不同的表情">
-  <img src="./mood.gif" width="43%" alt="美短被点了三下脑袋，生气后又被摸开心了">
+  <img src="./marks.gif" width="43%" alt="输入问号、感叹号和省略号时，黑猫露出不同的表情">
+  <img src="./mood.gif" width="43%" alt="黑猫被点了三下脑袋，生气后又被摸开心了">
 </div>
 
 | 试试看 | 小猫的反应 |
