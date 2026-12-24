@@ -2,19 +2,47 @@
 
 # MimiCat
 
-你敲一个键，桌边的小猫也伸爪敲一下。
+**一只陪你打字的 Mac 桌面猫**
 
-<img src="./MimiCat.png" width="800" alt="暹罗猫伸爪握鼠标，美短虎斑歪头微笑，黑猫正敲下 Q 键">
+你敲一个键，它也伸爪敲一下。休息时，用光标摸摸它的小脑袋。
 
-**[下载 MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)**　·　[版本记录与文件校验](https://github.com/yuzuleung/MimiCat/releases)　·　[反馈问题](https://github.com/yuzuleung/MimiCat/issues)
+**[免费下载 Mac 版 · MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)**　·　[版本记录与文件校验](https://github.com/yuzuleung/MimiCat/releases)　·　[反馈问题](https://github.com/yuzuleung/MimiCat/issues)
 
 [v2.1.1](https://github.com/yuzuleung/MimiCat/releases/tag/v2.1.1)　·　macOS 12 及以上　·　Apple 芯片和 Intel　·　中文 / 日本語 / English
 
+<img src="./MimiCat.png" width="800" alt="暹罗猫伸爪握鼠标，美短虎斑歪头微笑，黑猫正敲下 Q 键">
+
 </div>
 
-**2.1.1 更新**　小猫的外观和互动方式保持不变。安装包比 2.1 小约 4.5%，小猫打字时也省去了反复测量键盘文字的步骤。从 2.1 更新时，先退出 MimiCat，再替换「应用程序」里的旧版。如果键盘没有反应，请看下方的「常见问题」。
+**第一次下载？** 直接点上方的 **MimiCat.dmg** 即可，无需注册 GitHub 账号、下载代码或安装开发工具。当前公开版为 **2.1.1**，使用本地签名，尚未经过 Apple 公证。希望安装公证版的朋友可以等 **2.1.2** 发布后再下载。
 
-## 领一只回桌面
+<details>
+<summary>日本語 · ダウンロードと使い方</summary>
+
+MimiCat はキーボードやマウスの動きに合わせて遊ぶ、Mac のデスクトップ猫です。公開中の 2.1.1 は Apple の公証を受けていません。公証済みの版をご希望の場合は 2.1.2 の公開をお待ちください。
+
+1. [MimiCat.dmg をダウンロード](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)して開き、MimiCat を「アプリケーション」にドラッグします。ディスクイメージを取り出してからアプリを開きます。
+2. 最初は **Not now** でマウス操作を試せます。猫を右クリックして **Language → 日本語** を選びます。
+3. 一緒にタイピングするには、肉球メニューから「キーボード連動を有効にする…」を選び、「システム設定 → プライバシーとセキュリティ → 入力監視」で MimiCat を許可します。案内に従って開き直し、メモで **Q** を押してみてください。
+
+キー入力の履歴は保存せず、アプリは通信しません。キー名が一時的に表示されるため、画面共有時はプライバシーモードをおすすめします。
+
+</details>
+
+<details>
+<summary>English · Download and quick start</summary>
+
+MimiCat is a little desktop cat that types along with you on your Mac. The current release, 2.1.1, is locally signed and has not been notarized by Apple. If you prefer a notarized build, please wait for 2.1.2.
+
+1. [Download MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg), open it and drag MimiCat into **Applications**. Eject the disk image and open the app from Applications.
+2. Select **Not now** to try mouse interaction first. Right-click the cat and select **Choose a cat** to meet all three.
+3. To type together, choose **Enable keyboard interaction…** from the paw menu. Allow MimiCat in **System Settings → Privacy & Security → Input Monitoring**. Reopen the app if prompted and press **Q** in Notes.
+
+MimiCat works offline and does not save your keystroke history. Key names appear briefly on screen. Enable **Privacy mode (hide keys)** before sharing your screen.
+
+</details>
+
+## 安装到 Mac
 
 1. 下载上方的 **MimiCat.dmg**，双击打开。把 **MimiCat** 拖进 **Applications（应用程序）**，然后推出磁盘映像。
 2. 从「应用程序」打开 MimiCat。第一次可以选 **Not now**，先移动鼠标或触控板，看小猫伸爪操作自己的鼠标。
