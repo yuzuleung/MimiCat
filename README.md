@@ -6,20 +6,20 @@
 
 你敲一个键，它也伸爪敲一下。休息时，用光标摸摸它的小脑袋。
 
-**[免费下载 Mac 版 · MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)**　·　[版本记录与文件校验](https://github.com/yuzuleung/MimiCat/releases)　·　[反馈问题](https://github.com/yuzuleung/MimiCat/issues)
+[官网试玩](https://mimicat.yuzu-natsume.chatgpt.site)　·　**[免费下载 Mac 版 · MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)**　·　[版本记录与文件校验](https://github.com/yuzuleung/MimiCat/releases)　·　[反馈问题](https://github.com/yuzuleung/MimiCat/issues)
 
-[v2.1.1](https://github.com/yuzuleung/MimiCat/releases/tag/v2.1.1)　·　macOS 12 及以上　·　Apple 芯片和 Intel　·　中文 / 日本語 / English
+[v2.1.2](https://github.com/yuzuleung/MimiCat/releases/tag/v2.1.2)　·　macOS 12 及以上　·　Apple 芯片和 Intel　·　中文 / 日本語 / English
 
 <img src="./MimiCat.png" width="800" alt="暹罗猫伸爪握鼠标，美短虎斑歪头微笑，黑猫正敲下 Q 键">
 
 </div>
 
-**第一次下载？** 直接点上方的 **MimiCat.dmg** 即可，无需注册 GitHub 账号、下载代码或安装开发工具。当前公开版为 **2.1.1**，使用本地签名，尚未经过 Apple 公证。希望安装公证版的朋友可以等 **2.1.2** 发布后再下载。
+**第一次下载？** 直接点上方的 **MimiCat.dmg** 即可，无需注册 GitHub 账号、下载代码或安装开发工具。**2.1.2 已通过 Apple 公证**。应用和安装包均由 Yong Liang 使用 Developer ID 正式签名。
 
 <details>
 <summary>日本語 · ダウンロードと使い方</summary>
 
-MimiCat はキーボードやマウスの動きに合わせて遊ぶ、Mac のデスクトップ猫です。公開中の 2.1.1 は Apple の公証を受けていません。公証済みの版をご希望の場合は 2.1.2 の公開をお待ちください。
+MimiCat はキーボードやマウスの動きに合わせて遊ぶ、Mac のデスクトップ猫です。2.1.2 は Yong Liang の Developer ID で署名され、Apple の公証を受けています。
 
 1. [MimiCat.dmg をダウンロード](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)して開き、MimiCat を「アプリケーション」にドラッグします。ディスクイメージを取り出してからアプリを開きます。
 2. 最初は **Not now** でマウス操作を試せます。猫を右クリックして **Language → 日本語** を選びます。
@@ -32,7 +32,7 @@ MimiCat はキーボードやマウスの動きに合わせて遊ぶ、Mac の�
 <details>
 <summary>English · Download and quick start</summary>
 
-MimiCat is a little desktop cat that types along with you on your Mac. The current release, 2.1.1, is locally signed and has not been notarized by Apple. If you prefer a notarized build, please wait for 2.1.2.
+MimiCat is a little desktop cat that types along with you on your Mac. Version 2.1.2 is signed with Yong Liang’s Developer ID and notarized by Apple.
 
 1. [Download MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg), open it and drag MimiCat into **Applications**. Eject the disk image and open the app from Applications.
 2. Select **Not now** to try mouse interaction first. Right-click the cat and select **Choose a cat** to meet all three.
@@ -48,7 +48,7 @@ MimiCat works offline and does not save your keystroke history. Key names appear
 2. 从「应用程序」打开 MimiCat。第一次可以选 **Not now**，先移动鼠标或触控板，看小猫伸爪操作自己的鼠标。
 3. 右键点小猫，或点菜单栏里的 🐾。从 **Language → 中文** 切换界面语言，从 **Choose a cat** 挑选暹罗猫、美短虎斑或黑猫。
 
-> **首次打开时请留意**　当前版本使用本地签名，未经 Apple Developer ID 签名和公证。若 macOS 提示无法验证开发者，请先确认下载来源和版本页的 SHA-256。只有在信任这个版本时，才按 [Apple 的说明](https://support.apple.com/zh-cn/102445) 在「系统设置 → 隐私与安全性」中为 MimiCat 选择「仍要打开」。如果文件损坏、校验不符或系统报告恶意软件，请停止安装。
+> **从 2.1.1 或更早版本更新**　先退出正在运行的 MimiCat，再替换「应用程序」里的旧版。外观和互动方式保持不变。因为首次换用正式签名，macOS 可能要求你重新允许「输入监控」。
 
 ## 让它跟着你打字
 
