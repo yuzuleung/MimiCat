@@ -6,7 +6,7 @@ button,select{background:none;border:0;padding:0}
 button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4540ce;outline-offset:5px}
 .wrap{width:min(84%,1180px);margin:auto}
 .sun{background:var(--sun);position:relative;overflow:hidden}
-header,nav,footer,.brand,.lang,.download,.choices,.choices button{display:flex;align-items:center}
+header,nav,.brand,.lang,.download,.choices,.choices button{display:flex;align-items:center}
 header{height:100px;justify-content:space-between;position:relative;z-index:2}
 .brand{font-size:1.78rem;font-weight:900;letter-spacing:-.06em;gap:10px;line-height:1}
 .brand img{width:46px;transition:transform .2s}
@@ -86,10 +86,12 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";position:absolute;right:5px;font:500 1.6rem/1 sans-serif}
 details[open] summary:after{content:"−"}
 details p{padding:0 6% 26px 0}
-footer{border-top:1.5px solid var(--ink);flex-wrap:wrap;gap:16px 28px;padding:35px 0 53px;font-size:.96rem}
-footer small{flex-basis:100%;text-align:center;font-size:.875rem;color:#655e69}
-footer .brand{margin-right:auto;font-size:1.4rem}
+footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;white-space:nowrap;border-top:1.5px solid var(--ink);padding:35px 0 53px;font-size:.96rem}
+footer small{font-size:.875rem;color:#655e69}
+footer .brand{justify-self:start;font-size:1.4rem}
 footer img{max-width:35px}
+.footer-links{display:flex;justify-self:end;gap:28px}
+.footer-links svg{display:none}
 :lang(en) h1{font-size:clamp(2.7rem,5.2vw,5rem);line-height:1.03;letter-spacing:-.066em}
 :lang(en) .em{left:88%;top:-.4em}
 :lang(en) .line:before{width:98%}
@@ -113,7 +115,15 @@ h1{font-size:clamp(2.95rem,9.8vw,4.2rem)}:lang(ja) h1{font-size:clamp(2rem,8.2vw
 .steps,.faq{grid-template-columns:1fr;padding:55px 0;gap:25px}.steps h2{max-width:none;text-align:center;margin-bottom:23px}
 .steps li{padding-left:48px}.steps li:before{width:32px;height:32px}.steps h3{font-size:1.2rem}
 .steps ol{margin-top:10px}.faq h2{text-align:center}.faq{gap:12px}summary{font-size:1.05rem}
-footer{flex-wrap:wrap;gap:16px;font-size:.85rem}footer .brand{font-size:1.15rem;gap:5px}footer img{max-width:29px}
+footer{font-size:.85rem}.footer-links{gap:16px}footer .brand{font-size:1.15rem;gap:5px}footer img{max-width:29px}
+}
+@media(max-width:720px){footer small span{display:none}}
+@media(max-width:560px){
+footer .brand span{display:none}
+.footer-links{gap:0}
+.footer-links a{display:grid;place-items:center;width:clamp(34px,10vw,44px);height:44px}
+.footer-links span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.footer-links svg{display:block;width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 .notes{display:inline-block;margin:9px 4px 0;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
