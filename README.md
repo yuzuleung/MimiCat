@@ -6,7 +6,7 @@
 
 你敲一个键，它也伸爪敲一下。休息时，用光标摸摸它的小脑袋。
 
-[官网试玩](https://mimicat.yuzu-natsume.chatgpt.site)　·　**[免费下载 Mac 版 · MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)**　·　[版本记录与文件校验](https://github.com/yuzuleung/MimiCat/releases)　·　[反馈问题](https://github.com/yuzuleung/MimiCat/issues)
+[官网试玩](https://yuzuleung.github.io/MimiCat/)　·　**[免费下载 Mac 版 · MimiCat.dmg](https://github.com/yuzuleung/MimiCat/releases/latest/download/MimiCat.dmg)**　·　[版本记录与文件校验](https://github.com/yuzuleung/MimiCat/releases)　·　[反馈问题](https://github.com/yuzuleung/MimiCat/issues)
 
 [v2.1.2](https://github.com/yuzuleung/MimiCat/releases/tag/v2.1.2)　·　macOS 12 及以上　·　Apple 芯片和 Intel　·　中文 / 日本語 / English
 
