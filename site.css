@@ -86,7 +86,8 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";position:absolute;right:5px;font:500 1.6rem/1 sans-serif}
 details[open] summary:after{content:"−"}
 details p{padding:0 6% 26px 0}
-footer{border-top:1.5px solid var(--ink);gap:28px;padding:35px 0 53px;font-size:.96rem}
+footer{border-top:1.5px solid var(--ink);flex-wrap:wrap;gap:16px 28px;padding:35px 0 53px;font-size:.96rem}
+footer small{flex-basis:100%;font-size:.875rem;color:#655e69}
 footer .brand{margin-right:auto;font-size:1.4rem}
 footer img{max-width:35px}
 :lang(en) h1{font-size:clamp(2.7rem,5.2vw,5rem);line-height:1.03;letter-spacing:-.066em}
