@@ -16,49 +16,108 @@ steps:[["アプリケーションに移動","MimiCat.dmg を開き、MimiCat を
 faqList:[["どの Mac で使えますか？","macOS 12 以降の Apple シリコンおよび Intel 搭載 Mac に対応しています。日本語、英語、中国語を選べます。"],["入力した内容は記録されますか？","アプリはキーの位置とポインタの動きを Mac 内でアニメーションに使います。入力欄の文字を読んだり、キー履歴を保存したり、ネットに接続したりしません。キー名が一瞬表示されるので、画面共有時はプライバシーモードにしてください。このページのデモはページ内だけで動きます。"],["マウスにしか反応しないときは？","一時停止中でないことと「入力監視」の MimiCat が今使っているアプリかを確認します。開き直してメモで Q を押してみてください。パスワード入力中は反応しないことがあります。"],["更新やアンインストールの方法は？","肉球メニューから終了し、更新時は新しいアプリで置き換えます。削除する場合はゴミ箱に移動し、「入力監視」からも削除してください。"]]}}
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const animal=$('#animal'),pet=$('#pet'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const art=(cat,pose)=>'art/'+cat+'-'+(reduced.matches?({idle:'still',happy:'smile'}[pose]||pose):pose)+'.webp'
+const files=window.mimiAssets
+const asset=path=>files?.[path]||path
+const art=(cat,pose)=>asset('art/'+cat+'-'+(reduced.matches?({idle:'still',happy:'smile'}[pose]||pose):pose)+'.webp')
 let lang='zh',cat='ink',pose='',delay,selected=0,clicks=0,lastTap=0
 const choices=all('[data-cat]'),moods=['why','wow','dots','mad','happy','rest']
 const keyFrames=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789','Space','why','wow','dots']
-const packs=new Map()
-function prepare(name){
-  if(packs.has(name))return packs.get(name)
-  const pack=fetch('art/'+name+'.bin').then(r=>{
-    if(!r.ok)throw Error('Preview unavailable')
-    return r.arrayBuffer()
-  }).then(buf=>{
-    const data=new DataView(buf),frames=new Map()
+const retry=$('#retry'), bubble=$('.bubble'), notice=$('#notice')
+const notices={
+  zh:['试玩加载失败，点此重试','正在重试…','小猫准备好了'],
+  ja:['読み込みに失敗。再試行','再試行中…','準備ができました'],
+  en:['Preview unavailable. Retry','Retrying…','Preview ready']
+}
+let active=null
+function updateNotice(message){
+  retry.hidden=message!==0&&message!==1
+  retry.disabled=message===1
+  retry.textContent=notices[lang][message]||''
+  bubble.hidden=!retry.hidden
+  notice.textContent=retry.textContent
+}
+function dispose(){
+  const previous=active
+  active=null
+  if(!previous)return
+  previous.controller.abort()
+  for(const url of previous.urls.values())URL.revokeObjectURL(url)
+}
+function fail(pack){
+  if(active!==pack||pack.failed)return
+  pack.failed=true
+  pack.controller.abort()
+  clearTimeout(delay)
+  pose='still'
+  $('.stage').classList.remove('joy')
+  animal.src=art(cat,'still')
+  updateNotice(0)
+}
+async function loadPack(pack){
+  const timer=setTimeout(()=>pack.controller.abort(),12000)
+  try{
+    const response=await fetch(asset('art/'+pack.name+'.bin'),{signal:pack.controller.signal})
+    if(!response.ok)throw Error('Preview unavailable')
+    const buffer=await response.arrayBuffer()
+    if(active!==pack)return
+    const data=new DataView(buffer)
     let offset=0
     for(const key of keyFrames){
-      const size=data.getUint32(offset,true);offset+=4
-      frames.set(key,URL.createObjectURL(new Blob([buf.slice(offset,offset+size)],{type:'image/webp'})))
+      const size=data.getUint32(offset,true)
+      offset+=4
+      if(size<12||offset+size>data.byteLength||data.getUint32(offset)!==0x52494646||
+         data.getUint32(offset+8)!==0x57454250)throw Error('Invalid animation frame')
+      pack.frames.set(key,new Uint8Array(buffer,offset,size))
       offset+=size
     }
-    return frames
-  }).catch(()=>{packs.delete(name);return null})
-  packs.set(name,pack)
-  return pack
+    if(offset!==data.byteLength)throw Error('Invalid animation data')
+    if(!pack.failed&&retry.disabled)updateNotice(2)
+  }catch{fail(pack)}
+  finally{clearTimeout(timer)}
+}
+function prepare(pack){
+  if(active!==pack||pack.failed)return
+  if(!pack.loading)pack.loading=loadPack(pack)
+  return pack.loading
+}
+function showKey(next,hold){
+  const pack=active
+  prepare(pack).then(()=>{
+    if(active!==pack||pack.failed||pose!==next)return
+    clearTimeout(delay)
+    if(!pack.urls.has(next)){
+      const blob=new Blob([pack.frames.get(next)],{type:'image/webp'})
+      pack.urls.set(next,URL.createObjectURL(blob))
+    }
+    animal.src=pack.urls.get(next)
+    delay=setTimeout(()=>render('idle'),hold)
+  })
 }
 function render(next,hold=0){
+  if(!active||active.failed)return
   clearTimeout(delay)
   pose=next
-  const current=cat
-  if(keyFrames.includes(next)){
-    prepare(current).then(frames=>{
-      if(frames&&cat===current&&pose===next)animal.src=frames.get(next)
-    })
-  }else{
-    const url=art(cat,next)
-    if(animal.getAttribute('src')!==url)animal.src=url
-  }
   $('.stage').classList.toggle('joy',next==='happy')
+  if(keyFrames.includes(next)){showKey(next,hold);return}
+  const url=art(cat,next)
+  if(animal.getAttribute('src')!==url)animal.src=url
   if(hold)delay=setTimeout(()=>render('idle'),hold)
 }
-function switchCat(name){
-  cat=name; clicks=0;prepare(name)
+function switchCat(name,retrying=false){
+  dispose()
+  cat=name;clicks=0;periods=0
+  const pack=active={name,frames:new Map(),urls:new Map(),controller:new AbortController()}
+  updateNotice(retrying?1:null)
   choices.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat))
+  animal.onerror=()=>fail(pack)
+  animal.src=art(name,'still')
   render('idle')
+  if(retrying)prepare(pack)
+  else if(window.requestIdleCallback)requestIdleCallback(()=>prepare(pack),{timeout:1800})
+  else setTimeout(()=>prepare(pack),300)
 }
+retry.onclick=()=>switchCat(cat,true)
+window.addEventListener('pagehide',event=>{if(!event.persisted)dispose()})
 choices.forEach(b=>b.onclick=()=>switchCat(b.dataset.cat))
 pet.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch')return
@@ -75,7 +134,15 @@ pet.onclick=()=>{
 }
 let periods=0,periodAt=0
 document.addEventListener('keydown',e=>{
- if(e.isComposing||e.metaKey||e.altKey||e.ctrlKey||e.target.closest('select,input,textarea,[contenteditable]')||pet.getBoundingClientRect().bottom<0||pet.getBoundingClientRect().top>innerHeight)return
+ if(e.isComposing||e.metaKey||e.altKey||e.ctrlKey||e.target.closest('select,input,textarea,[contenteditable]'))return
+ const rect=pet.getBoundingClientRect()
+ if(rect.bottom<0||rect.top>innerHeight||active?.failed)return
+ if(e.code==='Space'){
+   if(e.target!==pet)return
+   e.preventDefault()
+   render('Space',350)
+   return
+ }
  let key=e.code.replace(/^(Key|Digit)/,'')
  const now=performance.now()
  periods=e.key==='.'?(now-periodAt<900?periods+1:1):0
@@ -83,7 +150,7 @@ document.addEventListener('keydown',e=>{
  if(periods===3||e.key==='…'){periods=0;render('dots',1600)}
  else if(e.key==='?')render('why',1200)
  else if(e.key==='!')render('wow',1200)
- else if(/^[A-Z0-9]$/.test(key)||key==='Space'&&e.target===document.body)render(key,350)
+ else if(/^[A-Z0-9]$/.test(key))render(key,350)
 })
 const captions=['?','!','…','×3','<svg viewBox="0 0 52 50"><use href="#paw"/></svg>','Zz']
 function demo(i){
@@ -101,6 +168,8 @@ function translate(l){
  $('select').value=l
  all('[data-t]').forEach(n=>n.textContent=t[n.dataset.t])
  pet.setAttribute('aria-label',t.pet)
+ if(active?.failed)updateNotice(0)
+ else if(retry.disabled)updateNotice(1)
  $('ol').innerHTML=t.steps.map(([title,text])=>'<li><h3>'+title+'</h3><p>'+text+'</p></li>').join('')
  $('#questions').innerHTML=t.faqList.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')
  $('#controls').innerHTML=captions.map((label,i)=>'<button title="'+t.moods[i][0]+'" aria-label="'+t.moods[i][0]+'">'+label+'</button>').join('')
@@ -109,5 +178,8 @@ function translate(l){
 }
 $('select').onchange=e=>{translate(e.target.value);try{localStorage.setItem('mimi-language',lang)}catch{}}
 try{const l=localStorage.getItem('mimi-language');if(['en','ja','zh'].includes(l))lang=l}catch{}
-translate(lang);switchCat(cat)
+translate(lang)
+switchCat(cat)
+pet.disabled=false
+document.documentElement.classList.add('ready')
 reduced.addEventListener('change',()=>{render('idle');demo(selected)})
